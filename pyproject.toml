@@ -1,17 +1,25 @@
 [project]
 name = "nonenrollment-peru"
-version = "2.0.0"
-description = "Temporal robustness and subgroup calibration of explainable models of school non-enrollment in Peru (ENAHO 2017-2025)"
+version = "3.0.0"
+description = "Cluster-disjoint temporal validation and rural-urban calibration of school non-enrollment models in Peru (ENAHO 2017-2025)"
 readme = "README.md"
 requires-python = ">=3.11"
-authors = [{ name = "Edgar Jeferson Cusihuaman Garate" }]
+authors = [
+  { name = "Jorge Luis Flores Turpo" },
+  { name = "Milton Flores Flores" },
+  { name = "Renato Quispe Vargas" },
+  { name = "Nelson Catunta Huisa" },
+  { name = "Kemelly Shanell Ilaquita Pariapaza" },
+  { name = "Eva Ruth Mamani Josec" },
+]
 dependencies = [
-  "pandas>=3.0", "numpy>=2.0", "scipy>=1.14", "scikit-learn>=1.6", "xgboost>=3.0", "shap>=0.48",
-  "statsmodels>=0.14", "pyreadstat>=1.2", "pyarrow>=17", "matplotlib>=3.9",
+  "pandas>=2.2", "numpy>=2.0", "scipy>=1.14", "scikit-learn>=1.6", "xgboost>=3.0",
+  "pyreadstat>=1.2", "pyarrow>=17", "matplotlib>=3.9", "python-docx>=1.1",
 ]
 
 [project.optional-dependencies]
-test = ["pytest>=8"]
+archived = ["shap>=0.48", "statsmodels>=0.14"]
+test = ["pytest>=8", "statsmodels>=0.14"]
 
 [tool.setuptools]
 packages = ["src", "src.data", "src.preprocessing", "src.modeling", "src.validation", "src.calibration", "src.explainability", "src.evaluation"]

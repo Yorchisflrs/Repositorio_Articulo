@@ -1,6 +1,7 @@
 # ENAHO microdata and everything derived at person level stay out of the repository
 data/raw
 data/raw/
+data/zips/
 data/processed/*.parquet
 data/processed/*.npz
 data/processed/models/
@@ -12,18 +13,13 @@ __pycache__/
 .venv/
 venv/
 *.egg-info/
-# LaTeX build files
-paper/*.aux
-paper/*.log
-paper/*.out
-paper/*.bbl
-paper/*.blg
-paper/*.synctex.gz
 # OS / editors
 .DS_Store
 Thumbs.db
 .vscode/
 .idea/
 !data/processed/README.md
-paper/build/
-paper/manuscript.pdf
+paper/build/*
+!paper/build/*.docx
+!paper/build/*.pdf
+!paper/build/manuscript_resolved.md

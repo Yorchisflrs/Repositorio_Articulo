@@ -1,0 +1,31 @@
+{
+  "training_years": [
+    2017,
+    2018,
+    2019
+  ],
+  "rolling_test_years": [
+    2022,
+    2023,
+    2024,
+    2025
+  ],
+  "calibration_history": 2,
+  "folds": 5,
+  "fold_rule": "First eight bytes of SHA-256 of seed:CONGLOME, big endian, modulo folds.",
+  "bootstrap_replicates": 1000,
+  "rolling_seed": 4626,
+  "capacity_seed": 4226,
+  "bootstrap": "Pooled Rao-Wu factors by first-appearance stratum. Frozen models held fixed. Rolling intercepts and capacity thresholds recomputed in every replicate.",
+  "capacity_years": [
+    2022,
+    2023,
+    2024,
+    2025
+  ],
+  "capacities": [
+    0.05,
+    0.1,
+    0.2
+  ]
+}

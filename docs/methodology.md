@@ -112,7 +112,45 @@ age - 6 - years of schooling, so credit among these three predictors is not iden
 therefore also reported for predictor **families** (sum of SHAP values within the family, then mean
 absolute value). Importance describes how the model uses a predictor and carries no causal meaning.
 
-## 9. Known limits
+## 9. Cluster-disjoint temporal validation and area audit (paper of version 3)
+
+Scripts `12_disjoint_temporal.py` and `13_area_calibration_unseen.py`; rules in `configs/config.json` (`revision`).
+
+* **Frozen models.** LR, RF and XGB are refitted once on 2017-2019 without weights, with the hyperparameters
+  selected by grouped cross-validation in the earlier analysis (`results/metrics/hyperparameters.json`), and
+  never retrained or retuned on later years.
+* **Unseen clusters.** For each test year, records whose `CONGLOME` code appears anywhere in 2017-2019 are
+  removed. The script asserts that training and test codes do not intersect and reports, by year and area, the
+  records, cases, clusters and share of the expansion weight kept (`disjoint_sample.csv`).
+* **Paired uncertainty.** The same Rao-Wu replicate weights are used for the full and unseen samples, for both
+  areas and for every model, so unseen-minus-all, rural-minus-urban and model-minus-model differences are paired.
+  In pooled periods a cluster code is one PSU, assigned to the stratum of its first appearance.
+* **Area.** Rural = `ESTRATO` 6-8 (population centres with fewer than 2,000 inhabitants and rural enumeration
+  areas, from the Stata value labels); urban = `ESTRATO` 1-5.
+* **Pre-specified rules.** A cell is evaluated with at least 20 cases; slope and AP are flagged as unstable
+  below 50 cases; the pooled period is 2022-2025 (population-weighted across years); outcome types use
+  2021-2025 because P303 was not recorded in the 2020 telephone interviews; the panel baseline is ages 12-16,
+  enrolled, linked to t+1 by P201P with the same sex and an age increase of 0-2 years.
+* **Fixed capacity.** The top 10% of the weighted population by score is contacted; ties at the cut-off are
+  included fractionally and the cut-off is recomputed in every replicate. The comparator ranks by age-grade
+  distortion.
+* **Intercept update.** Offset logistic intercepts (global, or separate rural and urban) are estimated in unseen
+  clusters in 2022-2023 and applied unchanged to 2024-2025.
+* **Recalibration sensitivity.** Step 15 additionally excludes test clusters used to fit either XGBoost or
+  the area intercepts. It refits the area intercepts within each pooled cluster bootstrap draw while
+  holding the trained XGBoost model fixed. The resulting comparisons are exploratory.
+* **Rolling evaluation.** For each test year from 2022 through 2025, estimate area intercepts from the preceding
+  two years. A fixed hash of the cluster identifier assigns five folds independently of outcomes. The base-model
+  training clusters are excluded throughout. Each fold is predicted by intercepts fitted on the other folds.
+  Results pool out-of-fold person-year records with the survey weights. This evaluates the updating procedure;
+  the fixed recalibrator is examined separately. Refit all intercepts in each shared cluster draw. Compute the
+  reduction in the absolute gap within each draw so that crossing zero counts by its remaining magnitude.
+* **Capacity sensitivity.** Compare the pooled current-case rankings at 5%, 10% and 20% of the weighted population
+  in unseen clusters. Use a common quota and fractional treatment of ties. Extra cases by area are the paired
+  differences in the area's cases reached per 100 total contacts, with rural and urban contributions summing to the
+  overall difference. The budget comparisons describe a ranking exercise with ENAHO records.
+
+## 10. Known limits
 
 * The main target is contemporaneous. About two in three non-enrolled adolescents (68% unweighted, 63-73% weighted by year) were already out of school the
   previous year; results for incident and prospective targets are reported next to the main ones.

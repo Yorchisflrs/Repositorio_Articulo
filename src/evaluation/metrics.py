@@ -65,23 +65,33 @@ def wmean(x, W):
 
 
 def citl(y, p, W, iters: int = 30, tol: float = 1e-9):
-    """Calibration-in-the-large: intercept of the offset logistic model.
+    """Calibration-in-the-large for a common vector of predicted probabilities."""
+    return citl_from_logits(y, logit(p), W, iters, tol)
 
-    Newton iterations (with clipped steps) run in parallel over the weight rows; the replicates start
-    from the full-sample solution (row 0), which they reach in two or three steps.
-    """
-    y = np.asarray(y, dtype=float); l = logit(p); W = _as2d(W)
 
-    def newton(Wm, a):
+def citl_from_logits(y, offsets, W, iters: int = 30, tol: float = 1e-9):
+    """Logistic calibration intercept with common or replicate-specific prediction logits."""
+    y = np.asarray(y, dtype=float)
+    offsets, W = _as2d(offsets), _as2d(W)
+    if offsets.shape[1] != W.shape[1] or len(offsets) not in (1, len(W)):
+        raise ValueError("Prediction logits must align with records and replicate weights.")
+
+    def newton(Wm, lm, a):
         for _ in range(iters):
-            mu = expit(a[:, None] + l[None, :])
-            step = np.clip((Wm * (y - mu)).sum(1) / np.maximum((Wm * mu * (1 - mu)).sum(1), 1e-12), -2.0, 2.0); a = a + step
+            mu = expit(a[:, None] + lm)
+            score = (Wm * (y - mu)).sum(1)
+            information = np.maximum((Wm * mu * (1 - mu)).sum(1), 1e-12)
+            step = np.clip(score / information, -2.0, 2.0)
+            a = a + step
             if np.max(np.abs(step)) < tol:
                 break
         return a
 
-    a0 = newton(W[:1], np.zeros(1))
-    return a0 if W.shape[0] == 1 else np.r_[a0, newton(W[1:], np.full(W.shape[0] - 1, a0[0]))]
+    a0 = newton(W[:1], offsets[:1], np.zeros(1))
+    if len(W) == 1:
+        return a0
+    replicate_offsets = offsets if len(offsets) == 1 else offsets[1:]
+    return np.r_[a0, newton(W[1:], replicate_offsets, np.full(len(W) - 1, a0[0]))]
 
 
 def calib_line(y, p, W, iters: int = 40, tol: float = 1e-9):

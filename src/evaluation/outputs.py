@@ -1,7 +1,7 @@
 """Helpers for the output step: a registry of manuscript numbers, LaTeX table writing and figure style.
 
 Every number printed in the manuscript is registered here with the file and the row it comes from. The
-registry is written to ``paper/generated/numbers.tex`` (macros read by the manuscript) and to
+registry is written to ``results/archived_icalter2026/generated/numbers.tex`` (macros read by the manuscript) and to
 ``results/tables/manuscript_numbers.csv`` (traceability table).
 """
 from __future__ import annotations

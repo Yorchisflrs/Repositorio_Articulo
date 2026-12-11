@@ -1,0 +1,12 @@
+{
+ "temporal": {
+  "file": "figure_1_temporal.png",
+  "caption": "Fig. 1. Cluster-disjoint temporal validation of the frozen XGBoost model. (a) Share of each year’s population weight in clusters never seen in training. (b) ROC-AUC and (c) calibration-in-the-large in all and in unseen clusters, with 95% Rao–Wu bootstrap intervals.",
+  "width_mm": 117
+ },
+ "area": {
+  "file": "figure_2_area_calibration.png",
+  "caption": "Fig. 1. Rural and urban calibration of the frozen XGBoost model in unseen clusters. (a) Calibration-in-the-large by year and pooled over 2022–2025. (b) Mean predicted and observed non-enrollment by area, pooled 2022–2025. Bars show 95% Rao–Wu bootstrap intervals.",
+  "width_mm": 117
+ }
+}

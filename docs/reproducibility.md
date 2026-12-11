@@ -1,80 +1,69 @@
 # Reproducibility
 
-Everything reported in the manuscript is produced by the ten numbered scripts in `scripts/`, run in order.
-No figure in the text is typed by hand: `scripts/10_generate_outputs.py` writes the tables, the figures and a
-macro file (`paper/generated/numbers.tex`) from the CSV and JSON files in `results/metrics/` and
-`results/tables/`, and the manuscript reads its numbers from that file.
+Every number, table and figure of the ICICCDS 2027 paper is produced by `bash run_all.sh`. No statistic in the
+paper is typed by hand: `scripts/14_iciccds_outputs.py` writes `results/iciccds2027/manuscript_numbers.json`
+(with the source file of each number in `manuscript_numbers_sources.csv`) and `paper/build_paper.py` fills the
+`{{key}}` placeholders of `paper/manuscript.md` from it.
 
 ## Environment
 
-The reported results were obtained with Python 3.13.18 on Linux x86-64 (Ubuntu 24.04, 2 CPU cores, 8 GB of
-memory) and the package versions pinned in `requirements.txt`.
+The results were obtained with Python 3.12 on Linux x86-64 (4 cores, 16 GB of memory) and the package versions
+pinned in `requirements.txt`.
 
 ```bash
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-`environment.yml` creates the same environment with conda.
+`environment.yml` creates the same environment with conda. Building the PDF of the paper also needs
+LibreOffice (`soffice`); without it, open `paper/build/*.docx` in Word and export it.
 
 ## Data
 
-Download the 45 ENAHO archives listed in `data/DATA_MANIFEST.csv` and unzip them as described in
-`data/README_DATA.md`. `python scripts/01_prepare_data.py` stops with a clear message if a file is missing.
-To check that the files are the ones used here, compare their SHA-256 with the manifest.
+`python scripts/00_download_enaho.py` downloads the 45 ENAHO archives listed in `data/DATA_MANIFEST.csv`,
+extracts the Stata files to `data/raw/<year>/` and verifies their SHA-256. If the INEI portal refuses scripted
+downloads, save the zips with a browser into `data/zips/` and use `--offline` (see `data/README_DATA.md`).
 
 ## Running the pipeline
 
 ```bash
-python scripts/01_prepare_data.py        # read the five modules, join them, keep persons aged 10-18
-python scripts/02_harmonize_data.py      # harmonise variables, build the analytic sample and the flow table
-python scripts/03_validate_data.py       # data validation tables (labels, month artefact, design, overlap)
-python scripts/04_train_models.py        # nested grouped CV and frozen models (E1)
-python scripts/05_temporal_validation.py # forward-in-time validation, in-year reference, shift diagnostics (E2)
-python scripts/06_calibration.py         # recalibration, retraining, rolling origin (E3)
-python scripts/07_subgroup_analysis.py   # subgroup reliability (E4)
-python scripts/08_shap_analysis.py       # SHAP by family, stability, permutation importance (E5)
-python scripts/09_ablation.py            # ablation and outcome-type analysis (E6)
-python scripts/09b_panel_prospective.py  # prospective outcome on the panel subsample (E6)
-python scripts/10_generate_outputs.py    # tables, figures and manuscript numbers
-python -m pytest -q tests                # unit tests and consistency checks
+bash run_all.sh               # or, step by step:
+python scripts/00_download_enaho.py          # download and verify the microdata
+python scripts/01_prepare_data.py            # read and join the five modules; persons aged 10-18
+python scripts/02_harmonize_data.py          # harmonise variables; analytic sample (84,502 person-years)
+python scripts/12_disjoint_temporal.py       # frozen models; all vs unseen clusters, 2020-2025
+python scripts/13_area_calibration_unseen.py # area calibration, update, outcome types, panel, capacity
+python scripts/15_calibrator_overlap.py      # area update on clusters held out from both fitting stages
+python scripts/16_rolling_and_capacity.py   # annual rolling fits and pooled outreach capacity sensitivity
+python scripts/14_iciccds_outputs.py         # tables, figures, RESULTS.md, manuscript numbers
+python -m pytest -q tests                    # unit tests and consistency checks
+python paper/build_paper.py --pdf            # the paper (Word and PDF)
 ```
 
-Approximate run times on the machine described above: steps 1-3 about 6 minutes, step 4 about 15 minutes,
-steps 5 and 6 about 10 minutes each, step 7 about 45 minutes, steps 8-9b about 30 minutes in total, step 10
-under a minute. Steps 5-9b only need the files written by step 4 and can be run in parallel if memory allows
-(each uses 1-1.5 GB).
+Approximate run times on the machine above: steps 00-02 about 2 minutes (plus the download), step 12 about
+1 minute, step 13 about 15 minutes and step 16 about a minute. Step 14 and the paper build take a few seconds.
+
+Without the microdata, `bash run_all.sh --outputs` rebuilds the tables, figures, `RESULTS.md` and the number
+registry from the committed result files and runs the tests.
 
 ## Determinism
 
-One seed (`configs/config.json`, `seed = 2026`) drives every random step. Each script derives its own
-generators from that seed plus a fixed offset, so running one script again, or changing one, does not alter
-the random numbers used by the others. With the pinned versions the outputs are identical between runs on
-the same machine. Across machines, gradient boosting with the histogram method can differ in the last
-decimals; the conclusions do not depend on them.
+One seed (`configs/config.json`, `seed = 2026`) drives every random step. The bootstrap of each test year uses
+seed 2026 + year, and each pooled period its own fixed offset, so the replicate weights are identical across
+runs and shared by all models, samples and areas. With the pinned versions the outputs are identical between
+runs on the same machine (two complete runs from the raw files agreed to within 4e-16, i.e. floating-point rounding; only bootstrap
+p-values of differences that are zero by construction, such as unseen minus all in 2024, can change). Across
+machines, tree ensembles can differ in the last decimals; the conclusions do not depend on them.
 
-Bootstrap replicate weights are generated once per evaluation set and reused for every model and metric, so
-differences between models are paired by construction.
+## Earlier analysis
 
-## What each result file contains
-
-`06_REPRODUCIBILIDAD/EXPERIMENT_MANIFEST.csv` in the delivery folder (and the table in the README) maps every
-experiment to its script, its inputs and its output files. `results/tables/manuscript_numbers.csv` maps every
-number printed in the manuscript to the file and the row it comes from.
-
-## Building the manuscript
-
-```bash
-cd paper
-pdflatex manuscript && bibtex manuscript && pdflatex manuscript && pdflatex manuscript
-pdfinfo manuscript.pdf | grep Pages     # must not exceed 7
-```
-
-`tests/test_manuscript.py` fails if the manuscript uses a number that is not in the generated macro file, if
-the abstract is longer than 250 words, or if the compiled PDF has more than seven pages.
+Scripts `03`-`10` reproduce the earlier analysis of the same data (nested cross-validation, recalibration,
+subgroup audit, SHAP, ablation), whose aggregate results are kept in `results/metrics/`, `results/tables/` and
+`results/figures/`. They were run with Python 3.13 and the pins in `requirements-archived-pipeline.txt`. Step 12
+reuses the hyperparameters selected there (`results/metrics/hyperparameters.json`).
 
 ## Known limits of reproducibility
 
-INEI occasionally republishes microdata files. If a checksum differs from the manifest, small differences in
-counts are possible. The files used here cannot be redistributed with this repository; they are public and
-free of charge at the INEI portal.
+INEI occasionally republishes microdata files. If a checksum differs from the manifest, step 00 stops and names
+the file; small differences in counts are then possible. The microdata cannot be redistributed with this
+repository; they are public and free of charge at the INEI portal.

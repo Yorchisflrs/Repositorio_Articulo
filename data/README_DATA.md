@@ -28,6 +28,13 @@ used from each one. The checksums describe the files the author downloaded from 
 used for this study in November 2026. INEI occasionally republishes files, so a
 different checksum means the file changed after that date.
 
+## Automatic download and verification
+
+`python scripts/00_download_enaho.py` (also the first step of `bash run_all.sh`) downloads the 45 zips into
+`data/zips/`, extracts the Stata file named in the manifest to `data/raw/<year>/` and checks its SHA-256. If the
+INEI portal refuses scripted downloads, save the zips listed in `DATA_MANIFEST.csv` with a browser into
+`data/zips/` (keeping their names, e.g. `603-Modulo01.zip`) and run `bash run_all.sh --offline`.
+
 ## Layout expected by the scripts
 
 ```
@@ -49,10 +56,12 @@ location can be used by setting the environment variable `ENAHO_RAW`.
 |---|---|---|
 | `persons_10_18.parquet` | `01_prepare_data.py` | Roster persons aged 10-18 with the variables of the five modules |
 | `harmonized_10_18.parquet` | `02_harmonize_data.py` | Same rows with harmonised variables |
-| `analytic.parquet` | `02_harmonize_data.py` | Analytic population (84,502 adolescents) |
-| `predictions.parquet` | `04_train_models.py` | Out-of-fold and frozen-model predictions |
-| `models/*.pkl` | `04_train_models.py` | Frozen models |
-| `panel_pairs.parquet` | `09b_panel_prospective.py` | Linked person-pairs (t, t+1) |
+| `analytic.parquet` | `02_harmonize_data.py` | Analytic sample (84,502 person-years) |
+| `survey_design_frame.parquet` | `01_prepare_data.py` | Strata, clusters and weights used by the bootstrap |
+| `frozen_predictions.parquet` | `12_disjoint_temporal.py` | Predictions of the frozen 2017-2019 models and the unseen-cluster flag |
+| `predictions.parquet` | `04_train_models.py` | Out-of-fold and frozen-model predictions (archived analysis) |
+| `models/*.pkl` | `04_train_models.py` | Frozen models (archived analysis) |
+| `panel_pairs.parquet` | `09b_panel_prospective.py` | Linked person-pairs (t, t+1) (archived analysis) |
 
 ## Terms of use
 

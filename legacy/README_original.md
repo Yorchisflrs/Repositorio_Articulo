@@ -12,5 +12,5 @@ Run order (Python 3, pandas, pyreadstat, scikit-learn, xgboost, shap, statsmodel
 9. scripts/07_figures.py                     – figures (run after 08)
 <enaho_raw> = folder with one subfolder per year (2017…2025) containing the .dta files extracted from INEI's zips
 (modules 01, 02, 03, 18, 34; codes 603, 634, 687, 737, 759, 784, 906, 966, 1031).
-Scripts 04b, 08 and the build step use the path /home/claude/enaho_raw: change it to yours.
+Scripts 04b, 08 and the build step use the path data/raw: change it to yours.
 manuscript/main.tex (English, for submission) and manuscript/main_es.tex (Spanish) compile with pdflatex (IEEEtran class).

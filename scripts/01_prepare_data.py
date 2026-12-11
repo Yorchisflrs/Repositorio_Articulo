@@ -22,9 +22,10 @@ C100 = HH_KEYS + ["result", "panel", "tipenc", "nconglome", "p1141", "p1142", "p
                   "nbi1", "tipoentrevista"]
 CSUM = HH_KEYS + ["mieperho", "pobreza", "gashog2d", "linea", "factor07"]
 
-frames, audit = [], []
+frames, audit, design_frames = [], [], []
 for y in YEARS:
     ros = read_module(RAW_DIR, y, "200", C200)
+    design_frames.append(ros[["conglome", "ubigeo", "estrato"]].drop_duplicates().assign(year=y))
     edu = read_module(RAW_DIR, y, "300", C300).rename(columns={"factor07": "factor07_300"})
     hog = read_module(RAW_DIR, y, "100", C100)
     eq = read_module(RAW_DIR, y, "612", HH_KEYS + ["p612n", "p612"])
@@ -67,5 +68,6 @@ for c in ("conglome", "vivienda", "hogar", "codperso", "ubigeo", "p201p", "ncong
     if c in df:
         df[c] = df[c].astype(str).str.strip()
 df.to_parquet(PROC_DIR / "persons_10_18.parquet")
+pd.concat(design_frames, ignore_index=True).to_parquet(PROC_DIR / "survey_design_frame.parquet", index=False)
 pd.DataFrame(audit).to_csv(LOG_DIR / "join_audit.csv", index=False)
 print("saved", df.shape)

@@ -12,7 +12,7 @@ from src.validation.bootstrap import replicate_weights
 def design_ids(df: pd.DataFrame) -> tuple[np.ndarray, np.ndarray]:
     """(strata, psu) for the rows passed.
 
-    One year: strata = ESTRATO, PSU = CONGLOME (INEI's variance specification).
+    One year: strata = ESTRATO, PSU = CONGLOME (archived approximation, not a verified INEI variance specification).
     Several years pooled: a cluster code revisited in different years is a single PSU, assigned to the
     stratum of its first appearance, so repeated visits are resampled together.
     """

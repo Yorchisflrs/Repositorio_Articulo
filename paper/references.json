@@ -1,0 +1,1130 @@
+[
+ {
+  "DOI": "10.1007/s10639-022-11515-5",
+  "author": [
+   {
+    "family": "Rodríguez",
+    "given": "P."
+   },
+   {
+    "family": "Villanueva",
+    "given": "A."
+   },
+   {
+    "family": "Dombrovskaia",
+    "given": "L."
+   },
+   {
+    "family": "Valenzuela",
+    "given": "J. P."
+   }
+  ],
+  "container-title": "Educ. Inf. Technol.",
+  "id": "rodriguez2023",
+  "issue": "8",
+  "issued": {
+   "date-parts": [
+    [
+     2023
+    ]
+   ]
+  },
+  "page": "10103-10149",
+  "title": "A methodology to design, develop, and evaluate machine learning models for predicting dropout in school systems: The case of Chile",
+  "title-short": "A methodology to design, develop, and evaluate machine learning models for predicting dropout in school systems",
+  "type": "article-journal",
+  "volume": "28"
+ },
+ {
+  "DOI": "10.46276/rifce.v10i2.2308",
+  "author": [
+   {
+    "family": "Jacha Rojas",
+    "given": "J. P."
+   },
+   {
+    "family": "Yataco Cañari",
+    "given": "W."
+   },
+   {
+    "family": "Ospina Galindez",
+    "given": "J. A."
+   }
+  ],
+  "container-title": "Rev. Identidad",
+  "id": "jacha2024",
+  "issue": "2",
+  "issued": {
+   "date-parts": [
+    [
+     2024
+    ]
+   ]
+  },
+  "page": "24-33",
+  "title": "Machine learning model for predicting school dropout through household surveys",
+  "type": "article-journal",
+  "volume": "10"
+ },
+ {
+  "DOI": "10.1016/j.patcog.2011.06.019",
+  "author": [
+   {
+    "family": "Moreno-Torres",
+    "given": "Jose G."
+   },
+   {
+    "family": "Raeder",
+    "given": "Troy"
+   },
+   {
+    "family": "Alaiz-Rodríguez",
+    "given": "Rocío"
+   },
+   {
+    "family": "Chawla",
+    "given": "Nitesh V."
+   },
+   {
+    "family": "Herrera",
+    "given": "Francisco"
+   }
+  ],
+  "container-title": "Pattern Recognit.",
+  "id": "moreno2012",
+  "issue": "1",
+  "issued": {
+   "date-parts": [
+    [
+     2012
+    ]
+   ]
+  },
+  "page": "521-530",
+  "title": "A unifying view on dataset shift in classification",
+  "type": "article-journal",
+  "volume": "45"
+ },
+ {
+  "DOI": "10.1186/s12916-019-1466-7",
+  "author": [
+   {
+    "family": "Van Calster",
+    "given": "Ben"
+   },
+   {
+    "family": "McLernon",
+    "given": "David J."
+   },
+   {
+    "dropping-particle": "van",
+    "family": "Smeden",
+    "given": "Maarten"
+   },
+   {
+    "family": "Wynants",
+    "given": "Laure"
+   },
+   {
+    "family": "Steyerberg",
+    "given": "Ewout W."
+   }
+  ],
+  "container-title": "BMC Med.",
+  "id": "vancalster2019",
+  "issue": "1",
+  "issued": {
+   "date-parts": [
+    [
+     2019
+    ]
+   ]
+  },
+  "page": "230",
+  "title": "Calibration: The Achilles heel of predictive analytics",
+  "title-short": "Calibration",
+  "type": "article-journal",
+  "volume": "17"
+ },
+ {
+  "DOI": "10.1007/s40593-021-00285-9",
+  "author": [
+   {
+    "family": "Baker",
+    "given": "Ryan S."
+   },
+   {
+    "family": "Hawn",
+    "given": "Aaron"
+   }
+  ],
+  "container-title": "Int. J. Artif. Intell. Educ.",
+  "id": "baker2022",
+  "issue": "4",
+  "issued": {
+   "date-parts": [
+    [
+     2022
+    ]
+   ]
+  },
+  "page": "1052-1092",
+  "title": "Algorithmic bias in education",
+  "type": "article-journal",
+  "volume": "32"
+ },
+ {
+  "DOI": "10.1353/hsj.2013.0000",
+  "author": [
+   {
+    "family": "Bowers",
+    "given": "Alex J."
+   },
+   {
+    "family": "Sprott",
+    "given": "Ryan"
+   },
+   {
+    "family": "Taff",
+    "given": "Sherry A."
+   }
+  ],
+  "container-title": "High Sch. J.",
+  "id": "bowers2013",
+  "issue": "2",
+  "issued": {
+   "date-parts": [
+    [
+     2013
+    ]
+   ]
+  },
+  "page": "77-100",
+  "title": "Do we know who will drop out? A review of the predictors of dropping out of high school: Precision, sensitivity, and specificity",
+  "title-short": "Do we know who will drop out? A review of the predictors of dropping out of high school",
+  "type": "article-journal",
+  "volume": "96"
+ },
+ {
+  "DOI": "10.1145/2783258.2788620",
+  "author": [
+   {
+    "family": "Lakkaraju",
+    "given": "Himabindu"
+   },
+   {
+    "family": "Aguiar",
+    "given": "Everaldo"
+   },
+   {
+    "family": "Shan",
+    "given": "Carl"
+   },
+   {
+    "family": "Miller",
+    "given": "David"
+   },
+   {
+    "family": "Bhanpuri",
+    "given": "Nasir"
+   },
+   {
+    "family": "Ghani",
+    "given": "Rayid"
+   },
+   {
+    "family": "Addison",
+    "given": "Kecia L."
+   }
+  ],
+  "container-title": "Proc. 21st ACM SIGKDD int. Conf. Knowl. Discov. Data min.",
+  "id": "lakkaraju2015",
+  "issued": {
+   "date-parts": [
+    [
+     2015
+    ]
+   ]
+  },
+  "page": "1909-1918",
+  "title": "A machine learning framework to identify students at risk of adverse academic outcomes",
+  "type": "paper-conference"
+ },
+ {
+  "DOI": "10.1111/obes.12277",
+  "author": [
+   {
+    "family": "Sansone",
+    "given": "Dario"
+   }
+  ],
+  "container-title": "Oxford Bull. Econ. Stat.",
+  "id": "sansone2019",
+  "issue": "2",
+  "issued": {
+   "date-parts": [
+    [
+     2019
+    ]
+   ]
+  },
+  "page": "456-485",
+  "title": "Beyond early warning indicators: High school dropout and machine learning",
+  "title-short": "Beyond early warning indicators",
+  "type": "article-journal",
+  "volume": "81"
+ },
+ {
+  "DOI": "10.1080/09645292.2018.1433127",
+  "author": [
+   {
+    "family": "Adelman",
+    "given": "Melissa"
+   },
+   {
+    "family": "Haimovich",
+    "given": "Francisco"
+   },
+   {
+    "family": "Ham",
+    "given": "Andres"
+   },
+   {
+    "family": "Vazquez",
+    "given": "Emmanuel"
+   }
+  ],
+  "container-title": "Educ. Econ.",
+  "id": "adelman2018",
+  "issue": "4",
+  "issued": {
+   "date-parts": [
+    [
+     2018
+    ]
+   ]
+  },
+  "page": "356-372",
+  "title": "Predicting school dropout with administrative data: New evidence from Guatemala and Honduras",
+  "title-short": "Predicting school dropout with administrative data",
+  "type": "article-journal",
+  "volume": "26"
+ },
+ {
+  "author": [
+   {
+    "family": "Cavero",
+    "given": "D."
+   },
+   {
+    "family": "Montalva",
+    "given": "V."
+   },
+   {
+    "family": "Rodríguez",
+    "given": "J."
+   }
+  ],
+  "genre": "Documento de Trabajo",
+  "id": "cavero2011",
+  "issued": {
+   "date-parts": [
+    [
+     2011,
+     1
+    ]
+   ]
+  },
+  "number": "309",
+  "publisher": "Dept. Economía, Pontificia Univ. Católica del Perú",
+  "publisher-place": "Lima, Peru",
+  "title": "Determinantes socioeconómicos de las transiciones entre niveles educativos: Un enfoque sobre género y ruralidad en el Perú",
+  "title-short": "Determinantes socioeconómicos de las transiciones entre niveles educativos",
+  "type": "report"
+ },
+ {
+  "author": [
+   {
+    "family": "Alcázar",
+    "given": "Lorena"
+   }
+  ],
+  "container-title": "REICE",
+  "id": "alcazar2009",
+  "issue": "4",
+  "issued": {
+   "date-parts": [
+    [
+     2009
+    ]
+   ]
+  },
+  "page": "136-163",
+  "title": "Asistencia y deserción en escuelas secundarias rurales del Perú",
+  "type": "article-journal",
+  "volume": "7"
+ },
+ {
+  "DOI": "10.18800/educacion.202101.001",
+  "author": [
+   {
+    "family": "Anaya Figueroa",
+    "given": "T."
+   },
+   {
+    "family": "Montalvo Castro",
+    "given": "J."
+   },
+   {
+    "family": "Calderón",
+    "given": "A. I."
+   },
+   {
+    "family": "Arispe Alburqueque",
+    "given": "C."
+   }
+  ],
+  "container-title": "Educación",
+  "id": "anaya2021",
+  "issue": "58",
+  "issued": {
+   "date-parts": [
+    [
+     2021
+    ]
+   ]
+  },
+  "page": "11-33",
+  "title": "Escuelas rurales en el Perú: Factores que acentúan las brechas digitales en tiempos de pandemia (COVID-19) y recomendaciones para reducirlas",
+  "title-short": "Escuelas rurales en el Perú",
+  "type": "article-journal",
+  "volume": "30"
+ },
+ {
+  "id": "inei",
+  "type": "webpage",
+  "author": [
+   {
+    "literal": "Instituto Nacional de Estadística e Informática"
+   }
+  ],
+  "title": "Encuesta Nacional de Hogares (ENAHO): Microdatos 2017–2025",
+  "publisher": "INEI",
+  "publisher-place": "Lima",
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  },
+  "URL": "https://proyectos.inei.gob.pe/microdatos/"
+ },
+ {
+  "DOI": "10.1023/A:1010933404324",
+  "author": [
+   {
+    "family": "Breiman",
+    "given": "Leo"
+   }
+  ],
+  "container-title": "Mach. Learn.",
+  "id": "breiman2001",
+  "issue": "1",
+  "issued": {
+   "date-parts": [
+    [
+     2001
+    ]
+   ]
+  },
+  "page": "5-32",
+  "title": "Random forests",
+  "type": "article-journal",
+  "volume": "45"
+ },
+ {
+  "DOI": "10.1145/2939672.2939785",
+  "author": [
+   {
+    "family": "Chen",
+    "given": "Tianqi"
+   },
+   {
+    "family": "Guestrin",
+    "given": "Carlos"
+   }
+  ],
+  "container-title": "Proc. 22nd ACM SIGKDD int. Conf. Knowl. Discov. Data min.",
+  "id": "chen2016",
+  "issued": {
+   "date-parts": [
+    [
+     2016
+    ]
+   ]
+  },
+  "page": "785-794",
+  "title": "XGBoost: A scalable tree boosting system",
+  "title-short": "XGBoost",
+  "type": "paper-conference"
+ },
+ {
+  "DOI": "10.18637/jss.v009.i08",
+  "author": [
+   {
+    "family": "Lumley",
+    "given": "Thomas"
+   }
+  ],
+  "container-title": "J. Stat. Softw.",
+  "id": "lumley2004",
+  "issue": "8",
+  "issued": {
+   "date-parts": [
+    [
+     2004
+    ]
+   ]
+  },
+  "page": "1-19",
+  "title": "Analysis of complex survey samples",
+  "type": "article-journal",
+  "volume": "9"
+ },
+ {
+  "DOI": "10.1371/journal.pone.0118432",
+  "author": [
+   {
+    "family": "Saito",
+    "given": "Takaya"
+   },
+   {
+    "family": "Rehmsmeier",
+    "given": "Marc"
+   }
+  ],
+  "container-title": "PLoS ONE",
+  "id": "saito2015",
+  "issue": "3",
+  "issued": {
+   "date-parts": [
+    [
+     2015
+    ]
+   ]
+  },
+  "page": "e0118432",
+  "title": "The precision-recall plot is more informative than the ROC plot when evaluating binary classifiers on imbalanced datasets",
+  "type": "article-journal",
+  "volume": "10"
+ },
+ {
+  "DOI": "10.1080/01621459.1988.10478591",
+  "author": [
+   {
+    "family": "Rao",
+    "given": "J. N. K."
+   },
+   {
+    "family": "Wu",
+    "given": "C. F. J."
+   }
+  ],
+  "container-title": "J. Amer. Statist. Assoc.",
+  "id": "raowu1988",
+  "issue": "401",
+  "issued": {
+   "date-parts": [
+    [
+     1988
+    ]
+   ]
+  },
+  "page": "231-241",
+  "title": "Resampling inference with complex survey data",
+  "type": "article-journal",
+  "volume": "83"
+ },
+ {
+  "author": [
+   {
+    "family": "Rao",
+    "given": "J. N. K."
+   },
+   {
+    "family": "Wu",
+    "given": "C. F. J."
+   },
+   {
+    "family": "Yue",
+    "given": "K."
+   }
+  ],
+  "container-title": "Surv. Methodol.",
+  "id": "raowuyue1992",
+  "issue": "2",
+  "issued": {
+   "date-parts": [
+    [
+     1992
+    ]
+   ]
+  },
+  "page": "209-217",
+  "title": "Some recent work on resampling methods for complex surveys",
+  "type": "article-journal",
+  "volume": "18"
+ },
+ {
+  "DOI": "10.1093/jamia/ocx030",
+  "author": [
+   {
+    "family": "Davis",
+    "given": "Sharon E."
+   },
+   {
+    "family": "Lasko",
+    "given": "Thomas A."
+   },
+   {
+    "family": "Chen",
+    "given": "Guanhua"
+   },
+   {
+    "family": "Siew",
+    "given": "Edward D."
+   },
+   {
+    "family": "Matheny",
+    "given": "Michael E."
+   }
+  ],
+  "container-title": "J. Amer. Med. Inform. Assoc.",
+  "id": "davis2017",
+  "issue": "6",
+  "issued": {
+   "date-parts": [
+    [
+     2017
+    ]
+   ]
+  },
+  "page": "1052-1061",
+  "title": "Calibration drift in regression and machine learning models for acute kidney injury",
+  "type": "article-journal",
+  "volume": "24"
+ },
+ {
+  "DOI": "10.1371/journal.pone.0280387",
+  "author": [
+   {
+    "family": "MacNell",
+    "given": "Nathaniel"
+   },
+   {
+    "literal": "others"
+   }
+  ],
+  "container-title": "PLoS ONE",
+  "id": "macnell2023",
+  "issue": "1",
+  "issued": {
+   "date-parts": [
+    [
+     2023
+    ]
+   ]
+  },
+  "page": "e0280387",
+  "title": "Implementing machine learning methods with complex survey data: Lessons learned on the impacts of accounting sampling weights in gradient boosting",
+  "title-short": "Implementing machine learning methods with complex survey data",
+  "type": "article-journal",
+  "volume": "18"
+ },
+ {
+  "DOI": "10.1109/TLT.2024.3351352",
+  "author": [
+   {
+    "family": "Deho",
+    "given": "Oscar Blessed"
+   },
+   {
+    "family": "Liu",
+    "given": "Lin"
+   },
+   {
+    "family": "Li",
+    "given": "Jiuyong"
+   },
+   {
+    "family": "Liu",
+    "given": "Jixue"
+   },
+   {
+    "family": "Zhan",
+    "given": "Chen"
+   },
+   {
+    "family": "Joksimovic",
+    "given": "Srecko"
+   }
+  ],
+  "container-title": "IEEE Trans. Learn. Technol.",
+  "id": "deho2024",
+  "issued": {
+   "date-parts": [
+    [
+     2024
+    ]
+   ]
+  },
+  "page": "1007-1020",
+  "title": "When the past != The future: Assessing the impact of dataset drift on the fairness of learning analytics models",
+  "title-short": "When the past != The future",
+  "type": "article-journal",
+  "volume": "17"
+ },
+ {
+  "DOI": "10.1002/sim.1844",
+  "author": [
+   {
+    "family": "Steyerberg",
+    "given": "Ewout W."
+   },
+   {
+    "family": "Borsboom",
+    "given": "Gerard J. J. M."
+   },
+   {
+    "dropping-particle": "van",
+    "family": "Houwelingen",
+    "given": "Hans C."
+   },
+   {
+    "family": "Eijkemans",
+    "given": "Marinus J. C."
+   },
+   {
+    "family": "Habbema",
+    "given": "J. Dik F."
+   }
+  ],
+  "container-title": "Statist. Med.",
+  "id": "steyerberg2004",
+  "issue": "16",
+  "issued": {
+   "date-parts": [
+    [
+     2004
+    ]
+   ]
+  },
+  "page": "2567-2586",
+  "title": "Validation and updating of predictive logistic regression models: A study on sample size and shrinkage",
+  "title-short": "Validation and updating of predictive logistic regression models",
+  "type": "article-journal",
+  "volume": "23"
+ },
+ {
+  "DOI": "10.4230/LIPIcs.ITCS.2017.43",
+  "author": [
+   {
+    "family": "Kleinberg",
+    "given": "Jon"
+   },
+   {
+    "family": "Mullainathan",
+    "given": "Sendhil"
+   },
+   {
+    "family": "Raghavan",
+    "given": "Manish"
+   }
+  ],
+  "collection-title": "LIPIcs",
+  "container-title": "Proc. 8th innov. Theor. Comput. Sci. Conf. (ITCS)",
+  "id": "kleinberg2017",
+  "issued": {
+   "date-parts": [
+    [
+     2017
+    ]
+   ]
+  },
+  "page": "43:1-43:23",
+  "title": "Inherent trade-offs in the fair determination of risk scores",
+  "type": "paper-conference",
+  "volume": "67"
+ },
+ {
+  "DOI": "10.1016/j.jclinepi.2019.02.004",
+  "author": [
+   {
+    "family": "Christodoulou",
+    "given": "Evangelia"
+   },
+   {
+    "family": "Ma",
+    "given": "Jie"
+   },
+   {
+    "family": "Collins",
+    "given": "Gary S."
+   },
+   {
+    "family": "Steyerberg",
+    "given": "Ewout W."
+   },
+   {
+    "family": "Verbakel",
+    "given": "Jan Y."
+   },
+   {
+    "family": "Van Calster",
+    "given": "Ben"
+   }
+  ],
+  "container-title": "J. Clin. Epidemiol.",
+  "id": "christodoulou2019",
+  "issued": {
+   "date-parts": [
+    [
+     2019
+    ]
+   ]
+  },
+  "page": "12-22",
+  "title": "A systematic review shows no performance benefit of machine learning over logistic regression for clinical prediction models",
+  "type": "article-journal",
+  "volume": "110"
+ },
+ {
+  "DOI": "10.1016/j.jdeveco.2025.103504",
+  "author": [
+   {
+    "family": "Gallego",
+    "given": "Francisco A."
+   },
+   {
+    "family": "Molina",
+    "given": "Oswaldo"
+   },
+   {
+    "family": "Neilson",
+    "given": "Christopher A."
+   }
+  ],
+  "container-title": "J. Dev. Econ.",
+  "id": "gallego2025",
+  "issued": {
+   "date-parts": [
+    [
+     2025
+    ]
+   ]
+  },
+  "page": "103504",
+  "title": "Lights, camera, school: Information provision through television during COVID-19 times",
+  "title-short": "Lights, camera, school",
+  "type": "article-journal",
+  "volume": "176"
+ },
+ {
+  "DOI": "10.1038/s41598-024-53576-1",
+  "author": [
+   {
+    "family": "Jiménez-Gutiérrez",
+    "given": "A. L."
+   },
+   {
+    "family": "Mota-Hernández",
+    "given": "C. I."
+   },
+   {
+    "family": "Mezura-Montes",
+    "given": "E."
+   },
+   {
+    "family": "Alvarado-Corona",
+    "given": "R."
+   }
+  ],
+  "container-title": "Sci. Rep.",
+  "id": "jimenez2024",
+  "issued": {
+   "date-parts": [
+    [
+     2024
+    ]
+   ]
+  },
+  "page": "3957",
+  "title": "Application of the performance of machine learning techniques as support in the prediction of school dropout",
+  "type": "article-journal",
+  "volume": "14"
+ },
+ {
+  "DOI": "10.1371/journal.pone.0331917",
+  "author": [
+   {
+    "family": "Khatun",
+    "given": "M. R."
+   },
+   {
+    "family": "Mim",
+    "given": "M. A."
+   },
+   {
+    "family": "Tasin",
+    "given": "M. M."
+   },
+   {
+    "family": "Hossain",
+    "given": "M. M."
+   }
+  ],
+  "container-title": "PLoS ONE",
+  "id": "khatun2025",
+  "issue": "9",
+  "issued": {
+   "date-parts": [
+    [
+     2025
+    ]
+   ]
+  },
+  "page": "e0331917",
+  "title": "A hybrid framework of statistical, machine learning, and explainable AI methods for school dropout prediction",
+  "type": "article-journal",
+  "volume": "20"
+ },
+ {
+  "id": "repository2026",
+  "type": "software",
+  "author": [
+   {
+    "family": "Flores Turpo",
+    "given": "Jorge Luis"
+   },
+   {
+    "literal": "others"
+   }
+  ],
+  "title": "Code and aggregate results: Cluster-disjoint temporal validation of school non-enrollment models in Peru",
+  "publisher": "GitHub",
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  },
+  "URL": "https://github.com/Yorchisflrs/Repositorio_Articulo"
+ },
+ {
+  "id": "alerta2024",
+  "type": "report",
+  "author": [
+   {
+    "literal": "Ministerio de Educación del Perú"
+   }
+  ],
+  "title": "Alerta Escuela: Metodología para el cálculo del riesgo de deserción interanual en el Perú con Machine Learning",
+  "publisher": "Oficina de Seguimiento y Evaluación Estratégica, MINEDU",
+  "publisher-place": "Lima",
+  "issued": {
+   "date-parts": [
+    [
+     2024
+    ]
+   ]
+  },
+  "URL": "http://repositorio.minedu.gob.pe/handle/20.500.12799/10990"
+ },
+ {
+  "id": "debray2015",
+  "type": "article-journal",
+  "author": [
+   {
+    "family": "Debray",
+    "given": "T. P. A."
+   },
+   {
+    "family": "Vergouwe",
+    "given": "Y."
+   },
+   {
+    "family": "Koffijberg",
+    "given": "H."
+   },
+   {
+    "family": "Nieboer",
+    "given": "D."
+   },
+   {
+    "family": "Steyerberg",
+    "given": "E. W."
+   },
+   {
+    "family": "Moons",
+    "given": "K. G. M."
+   }
+  ],
+  "title": "A new framework to enhance the interpretation of external validation studies of clinical prediction models",
+  "container-title": "J. Clin. Epidemiol.",
+  "volume": "68",
+  "issue": "3",
+  "page": "279-289",
+  "issued": {
+   "date-parts": [
+    [
+     2015
+    ]
+   ]
+  },
+  "DOI": "10.1016/j.jclinepi.2014.06.018"
+ },
+ {
+  "id": "roberts2017",
+  "type": "article-journal",
+  "author": [
+   {
+    "family": "Roberts",
+    "given": "D. R."
+   },
+   {
+    "family": "Bahn",
+    "given": "V."
+   },
+   {
+    "family": "Ciuti",
+    "given": "S."
+   },
+   {
+    "literal": "others"
+   }
+  ],
+  "title": "Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure",
+  "container-title": "Ecography",
+  "volume": "40",
+  "issue": "8",
+  "page": "913-929",
+  "issued": {
+   "date-parts": [
+    [
+     2017
+    ]
+   ]
+  },
+  "DOI": "10.1111/ecog.02881"
+ },
+ {
+  "id": "riley2024",
+  "type": "article-journal",
+  "author": [
+   {
+    "family": "Riley",
+    "given": "R. D."
+   },
+   {
+    "family": "Archer",
+    "given": "L."
+   },
+   {
+    "family": "Snell",
+    "given": "K. I. E."
+   },
+   {
+    "literal": "others"
+   }
+  ],
+  "title": "Evaluation of clinical prediction models (part 2): How to undertake an external validation study",
+  "container-title": "BMJ",
+  "volume": "384",
+  "page": "e074820",
+  "issued": {
+   "date-parts": [
+    [
+     2024
+    ]
+   ]
+  },
+  "DOI": "10.1136/bmj-2023-074820"
+ },
+ {
+  "id": "vancalster2016",
+  "type": "article-journal",
+  "author": [
+   {
+    "family": "Van Calster",
+    "given": "B."
+   },
+   {
+    "family": "Nieboer",
+    "given": "D."
+   },
+   {
+    "family": "Vergouwe",
+    "given": "Y."
+   },
+   {
+    "family": "De Cock",
+    "given": "B."
+   },
+   {
+    "family": "Pencina",
+    "given": "M. J."
+   },
+   {
+    "family": "Steyerberg",
+    "given": "E. W."
+   }
+  ],
+  "title": "A calibration hierarchy for risk models was defined: From utopia to empirical data",
+  "container-title": "J. Clin. Epidemiol.",
+  "volume": "74",
+  "page": "167-176",
+  "issued": {
+   "date-parts": [
+    [
+     2016
+    ]
+   ]
+  },
+  "DOI": "10.1016/j.jclinepi.2015.12.005"
+ },
+ {
+  "id": "perdomo2025",
+  "type": "paper-conference",
+  "author": [
+   {
+    "family": "Perdomo",
+    "given": "J. C."
+   },
+   {
+    "family": "Britton",
+    "given": "T."
+   },
+   {
+    "family": "Hardt",
+    "given": "M."
+   },
+   {
+    "family": "Abebe",
+    "given": "R."
+   }
+  ],
+  "title": "Difficult lessons on social prediction from Wisconsin public schools",
+  "container-title": "Proc. 2025 ACM Conf. Fairness, Accountability, and Transparency (FAccT)",
+  "publisher": "ACM",
+  "issued": {
+   "date-parts": [
+    [
+     2025
+    ]
+   ]
+  },
+  "DOI": "10.1145/3715275.3732175"
+ }
+]

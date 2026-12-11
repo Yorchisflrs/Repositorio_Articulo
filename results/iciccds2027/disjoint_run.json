@@ -1,0 +1,36 @@
+{
+  "python": "3.12.3",
+  "train_n": 30009,
+  "train_events": 1382,
+  "train_clusters": 4631,
+  "analytic_n": 84502,
+  "analytic_events": 3607,
+  "seed": 2026,
+  "replicates": 1000,
+  "parameters": {
+    "LR": {
+      "C": 0.01
+    },
+    "RF": {
+      "min_samples_leaf": 10,
+      "n_estimators": 300
+    },
+    "XGB": {
+      "max_depth": 3,
+      "min_child_weight": 5,
+      "n_estimators": 300,
+      "learning_rate": 0.03,
+      "subsample": 0.8,
+      "colsample_bytree": 0.8,
+      "reg_lambda": 1.0
+    }
+  },
+  "versions": {
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "pyreadstat": "1.3.8",
+    "pyarrow": "26.0.1",
+    "scikit-learn": "1.8.0",
+    "xgboost-cpu": "3.1.3"
+  }
+}

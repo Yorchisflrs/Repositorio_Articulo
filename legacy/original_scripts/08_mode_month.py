@@ -5,7 +5,7 @@ b=pd.read_parquet('base_6_17.parquet'); b['mes']=b.mes.astype(int)
 p=b[(b.p204==1)&(b.p205!=1)&(b.p301a<6)&b.p306.notna()&b.p208a.between(12,17)].copy(); p['t']=(p.p306==2).astype(int)
 mm=p.groupby('mes').apply(lambda g: round(100*np.average(g['t'],weights=g['factora07']),1)); mm.to_csv('tables/month_artefact_12_17.csv'); print(mm.to_dict())
 fits=pickle.load(open('models/fits_pre.pkl','rb')); FEATS=list(pd.read_parquet('models/X_pre.parquet').columns)
-t,_=pyreadstat.read_dta(glob.glob('/home/claude/enaho_raw/2020/enaho01-*-100.dta')[0],usecols=['conglome','vivienda','hogar','tipoentrevista']); t.columns=[c.lower() for c in t.columns]
+t,_=pyreadstat.read_dta(glob.glob('data/raw/2020/enaho01-*-100.dta')[0],usecols=['conglome','vivienda','hogar','tipoentrevista']); t.columns=[c.lower() for c in t.columns]
 t['hhid']='2020_'+t.conglome.astype(str)+'_'+t.vivienda.astype(str)+'_'+t.hogar.astype(str)
 d=pd.read_parquet('analytic.parquet'); d=d[d.year==2020].merge(t[['hhid','tipoentrevista']],on='hhid')
 print('telephone share',round((d.tipoentrevista==2).mean(),3), d.groupby('mes').apply(lambda g:round((g.tipoentrevista==2).mean(),2)).to_dict())

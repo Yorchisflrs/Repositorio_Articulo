@@ -6,7 +6,7 @@ d=pd.read_parquet('analytic.parquet')
 if 'hh_internet_raw' not in d: d['hh_internet_raw']=d.hh_internet
 fx=[]
 for y in [2023,2024,2025]:
-    f=glob.glob(f'/home/claude/enaho_raw/{y}/enaho01-*-100.dta')[0]
+    f=glob.glob(f'data/raw/{y}/enaho01-*-100.dta')[0]
     t,_=pyreadstat.read_dta(f,usecols=['conglome','vivienda','hogar','p114b1','p114b2','p114b3']); t.columns=[c.lower() for c in t.columns]
     t['hhid']=str(y)+'_'+t.conglome.astype(str)+'_'+t.vivienda.astype(str)+'_'+t.hogar.astype(str); fx.append(t[['hhid','p114b1','p114b2','p114b3']])
 fx=pd.concat(fx).drop_duplicates('hhid')

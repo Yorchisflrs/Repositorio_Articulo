@@ -2,8 +2,8 @@
 
 Nothing is computed from microdata here: the script only reads results/metrics and results/tables and
 writes
-  paper/generated/numbers.tex            macros with every number quoted in the manuscript
-  paper/generated/table_*.tex            LaTeX tables included by the manuscript
+  results/archived_icalter2026/generated/numbers.tex   macros of the archived ICALTER 2026 manuscript
+  results/archived_icalter2026/generated/table_*.tex   LaTeX tables of that manuscript
   results/tables/T*_*.csv                the same tables as CSV
   results/tables/manuscript_numbers.csv  key, value, source file and row selector of every number
   results/figures/figure_0*.{pdf,png}    publication figures (600 dpi PNG and vector PDF)
@@ -23,7 +23,7 @@ from src.config import FEATURE_LABELS, FIG_DIR, MET_DIR, ROOT, TAB_DIR, TEST_YEA
 from src.evaluation import outputs as o  # noqa: E402
 from src.evaluation.outputs import ci, f, fs, pct, thousands  # noqa: E402
 
-GEN = ROOT / "paper" / "generated"
+GEN = ROOT / "results" / "archived_icalter2026" / "generated"   # macros of the archived ICALTER 2026 version
 R = o.Registry()
 MODELS = ["LR", "RF", "XGB"]
 SETS = ["CV 2017-2019"] + [str(y) for y in TEST_YEARS]
@@ -708,5 +708,5 @@ for fn in (sup_prevalence, sup_discrimination, sup_reliability, sup_model_compar
     fn()
 
 # =============================================================================================== write the registry
-R.write(GEN / "numbers.tex", TAB_DIR / "manuscript_numbers.csv", ROOT / "paper" / "manuscript.tex")
+R.write(GEN / "numbers.tex", TAB_DIR / "manuscript_numbers.csv")
 print(f"{len(R.rows)} numbers registered in {GEN / 'numbers.tex'}")

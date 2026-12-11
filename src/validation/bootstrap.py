@@ -8,7 +8,8 @@ then used to recompute any statistic; no rows are resampled, so every replicate 
 Assumptions and limits (documented in docs/methodology.md):
   * first-stage sampling fractions are treated as negligible (with-replacement approximation);
   * strata with a single PSU carry no variance information: they are merged into the smallest
-    other stratum of the same year before resampling ("collapse"), and the number merged is logged;
+    other stratum supplied to this function (legacy collapse); this is not a geographically justified
+    singleton treatment. The published eight-category runs have no singleton strata;
   * the models are held fixed, so intervals describe test-sample uncertainty, not training variability;
   * when several years are pooled, a cluster code revisited in different years is one PSU, so the
     dependence created by the ENAHO panel component is kept inside the resampling unit.

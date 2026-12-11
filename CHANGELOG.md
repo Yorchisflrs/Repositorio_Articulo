@@ -1,5 +1,34 @@
 # Changelog
 
+## 3.0.0 - 2026-12-11
+
+Version submitted to ICICCDS 2027 (Track 3, Data Science & Big Data Analytics).
+
+### New analyses
+- Cluster-disjoint temporal validation (`scripts/12_disjoint_temporal.py`): the frozen 2017-2019 models are
+  evaluated in 2020-2025 on all records and on records from clusters (CONGLOME) never seen in training, with
+  the share of population weight kept and paired unseen-minus-all differences on shared bootstrap replicates.
+- Rural-urban calibration in unseen clusters (`scripts/13_area_calibration_unseen.py`): annual and pooled
+  2022-2025 metrics by area, paired rural-minus-urban gaps for every model, reliability deciles, an area-specific
+  intercept update (fit 2022-2023, evaluated 2024-2025), persistent vs incident outcome (2021-2025), next-year
+  outcome on the person panel, and screening at a fixed capacity of 10% against an age-grade distortion rule.
+- Analysis rules fixed in `configs/config.json` (`revision`) before the area analysis.
+
+### Reproducibility
+- `bash run_all.sh` runs the whole study; `scripts/00_download_enaho.py` downloads the 45 ENAHO archives and
+  verifies each Stata file against `data/DATA_MANIFEST.csv`; `--outputs` rebuilds tables, figures and
+  `RESULTS.md` without microdata.
+- `scripts/14_iciccds_outputs.py` writes the tables, figures, `RESULTS.md` and the number registry
+  (`results/iciccds2027/manuscript_numbers.json` with the source of every number).
+- Step 12 reproduces the cluster-disjoint results of the review round of November 2026 to within 1e-15.
+- Requirements pinned for Python 3.12 (`requirements.txt`); the pins of the archived pipeline are kept in
+  `requirements-archived-pipeline.txt`.
+
+### Paper
+- New manuscript in `paper/` (Springer T1-book Word template), built with `python paper/build_paper.py --pdf`
+  from `manuscript.md`, `references.json` and `authors.json`. The IEEE manuscript of version 2 was removed.
+- Author list and ORCID iDs updated (`CITATION.cff`, `paper/authors.json`).
+
 ## 2.0.0 - 2026-11-16
 
 Full reconstruction of the analysis. The original project is kept unchanged in `legacy/`.

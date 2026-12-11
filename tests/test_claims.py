@@ -1,4 +1,4 @@
-"""Qualitative statements of the manuscript checked against the result files.
+"""Qualitative statements of the earlier (archived) analysis checked against its result files in results/metrics/.
 
 Each test quotes the sentence it protects. If a re-run of the pipeline changes a result so that the sentence
 is no longer true, the test fails and the text must be revised.

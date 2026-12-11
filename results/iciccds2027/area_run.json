@@ -1,0 +1,86 @@
+{
+  "python": "3.12.3",
+  "seed": 2026,
+  "replicates": 1000,
+  "rules": {
+    "_comment": "Pre-specified rules of the ICICCDS 2027 cluster-disjoint audit (scripts 12-14)",
+    "min_events": 20,
+    "min_events_stable": 50,
+    "pooled_years": [
+      2022,
+      2023,
+      2024,
+      2025
+    ],
+    "outcome_type_years": [
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
+    ],
+    "panel_max_baseline_age": 16,
+    "capacity": 0.1,
+    "update_fit_years": [
+      2022,
+      2023
+    ],
+    "update_eval_years": [
+      2024,
+      2025
+    ],
+    "reliability_bins": 10
+  },
+  "train_years": [
+    2017,
+    2018,
+    2019
+  ],
+  "test_years": [
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+  ],
+  "train_clusters": 4631,
+  "rural_definition": "ESTRATO 6-8 (population centres < 2,000 inhabitants and rural enumeration areas); urban ESTRATO 1-5",
+  "outcome_type_cases": [
+    {
+      "year": 2021,
+      "incident": 113,
+      "persistent": 259
+    },
+    {
+      "year": 2022,
+      "incident": 96,
+      "persistent": 227
+    },
+    {
+      "year": 2023,
+      "incident": 82,
+      "persistent": 189
+    },
+    {
+      "year": 2024,
+      "incident": 99,
+      "persistent": 205
+    },
+    {
+      "year": 2025,
+      "incident": 116,
+      "persistent": 191
+    }
+  ],
+  "panel_pairs": 10176,
+  "panel_cases": 168,
+  "versions": {
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "scikit-learn": "1.8.0",
+    "xgboost-cpu": "3.1.3",
+    "pyreadstat": "1.3.8",
+    "pyarrow": "26.0.1"
+  }
+}

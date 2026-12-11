@@ -1,0 +1,32 @@
+{
+  "_comment": "Edit this file to change the author list or order; then run: python paper/build_paper.py --pdf",
+  "authors": [
+    {
+      "name": "Jorge Luis Flores Turpo",
+      "orcid": "0009-0003-6228-4168",
+      "email": "73300082@est.unap.edu.pe"
+    },
+    {
+      "name": "Milton Flores Flores",
+      "email": "70142939@est.unap.edu.pe"
+    },
+    {
+      "name": "Renato Quispe Vargas",
+      "orcid": "0009-0005-2367-7852",
+      "email": "72535253@est.unap.edu.pe"
+    },
+    {
+      "name": "Nelson Catunta Huisa",
+      "email": "ncatuntah@est.unap.edu.pe"
+    },
+    {
+      "name": "Kemelly Shanell Ilaquita Pariapaza",
+      "email": "77172574@est.unap.edu.pe"
+    },
+    {
+      "name": "Eva Ruth Mamani Josec",
+      "email": "76880045@est.unap.edu.pe"
+    }
+  ],
+  "affiliation": "Universidad Nacional del Altiplano, Puno, Peru"
+}

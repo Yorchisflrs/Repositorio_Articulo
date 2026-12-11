@@ -26,7 +26,7 @@ assert sorted(sum(FAMILIES.values(), [])) == sorted(FEATURES)
 
 def shap_values(model, X: pd.DataFrame) -> np.ndarray:
     """SHAP values on the log-odds scale (TreeExplainer, path-dependent)."""
-    return np.asarray(shap.TreeExplainer(model).shap_values(X))
+    return np.asarray(shap.TreeExplainer(model, feature_perturbation="tree_path_dependent", model_output="raw").shap_values(X))
 
 
 def mean_abs(sv: np.ndarray, w=None) -> pd.Series:

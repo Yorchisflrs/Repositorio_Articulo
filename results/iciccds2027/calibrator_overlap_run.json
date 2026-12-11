@@ -1,0 +1,18 @@
+{
+  "calibration_years": [
+    2022,
+    2023
+  ],
+  "evaluation_years": [
+    2024,
+    2025
+  ],
+  "training_years": [
+    2017,
+    2018,
+    2019
+  ],
+  "seed": 4226,
+  "replicates": 1000,
+  "bootstrap": "Shared pooled cluster draws by first-appearance ESTRATO. XGB fixed, area intercepts refitted per draw."
+}

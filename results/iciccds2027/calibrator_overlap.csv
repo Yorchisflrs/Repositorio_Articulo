@@ -1,0 +1,2 @@
+model,total_evaluation_n,overlap_n,overlap_weight_share,held_out_n,held_out_cases,held_out_rural_cases,held_out_urban_cases,pooled_unseen_gap,pooled_unseen_gap_lo,pooled_unseen_gap_hi,held_out_frozen_gap,held_out_frozen_gap_lo,held_out_frozen_gap_hi,held_out_updated_gap,held_out_updated_gap_lo,held_out_updated_gap_hi
+XGB,17177,14513,0.8397439677688979,2664,91,55,36,0.4870172983434839,0.2823046324434389,0.683598517198024,0.37232648119745587,-0.26326212679361227,1.0395089506802864,-0.1268797527212832,-0.8183440904715064,0.5767941765531271

@@ -1,0 +1,99 @@
+{
+ "sample": {
+  "file": "table_1_sample.csv",
+  "caption": "Table 1. Analytic sample by survey year and the share that remains in clusters never seen in training.",
+  "note": "Prevalence is weighted (FACTORA07) with Rao–Wu bootstrap intervals. Unseen: records whose cluster code (CONGLOME) does not occur in 2017–2019. Weight kept: share of the year’s expansion weight in unseen clusters.",
+  "widths": [
+   11,
+   14,
+   12,
+   30,
+   17,
+   16,
+   17
+  ]
+ },
+ "temporal": {
+  "file": "paper_table_1_transfer.csv",
+  "caption": "Table 1. Temporal transfer of the frozen XGBoost model in all and in unseen clusters.",
+  "note": "Weight kept: share of the year’s expansion weight (FACTORA07) in clusters never seen in training. ROC-AUC, average precision (AP) and calibration-in-the-large (CITL; above 0: risk underpredicted) are weighted. ΔAUC is paired on the same bootstrap replicates. In 2024 a single record falls in a training cluster.",
+  "widths": [
+   11,
+   15,
+   14,
+   15,
+   34,
+   13,
+   15
+  ]
+ },
+ "area": {
+  "file": "table_3_area.csv",
+  "caption": "Table 3. Calibration-in-the-large (CITL) by area in unseen clusters and the rural-minus-urban gap.",
+  "note": "n (cases) and CITL refer to XGBoost. Gaps are rural minus urban CITL, paired on shared replicates; a positive gap means that rural risk is under-predicted relative to urban risk. Intervals for each area are shown in Fig. 1a; random-forest gaps are in the repository.",
+  "widths": [
+   12.5,
+   18,
+   18,
+   11.5,
+   11.5,
+   32,
+   13.5
+  ]
+ },
+ "outcomes": {
+  "file": "table_4_outcomes.csv",
+  "caption": "Table 4. Discrimination by outcome type in unseen clusters.",
+  "note": "Persistent: not enrolled in the previous year (P303); incident: enrolled in the previous year; each type is compared with enrolled adolescents. Next year: adolescents enrolled at baseline (2020–2024) and found in the next year’s survey. AGD: ranking by age-grade distortion alone.",
+  "widths": [
+   26,
+   12,
+   11,
+   27,
+   10,
+   10,
+   10,
+   11
+  ]
+ },
+ "capacity": {
+  "file": "table_5_capacity.csv",
+  "caption": "Table 5. Screening at a fixed capacity of 10% of adolescents in unseen clusters.",
+  "note": "Recall: share of non-enrolled adolescents who are contacted; precision: share of contacts who are non-enrolled. Ties at the cut-off are included fractionally and the cut-off is recomputed in every replicate.",
+  "widths": [
+   27,
+   22,
+   14.5,
+   13,
+   13,
+   13.75,
+   13.75
+  ]
+ },
+ "rolling": {
+  "file": "paper_table_2_recalibration.csv",
+  "caption": "Table 2. Rural–urban calibration gap of XGBoost before and after rolling area-specific intercept updates in unseen clusters.",
+  "note": "Gaps are rural minus urban calibration intercepts. Intercepts were fitted in the two preceding years after holding out the clusters of the test fold. Reduction in magnitude is the initial absolute gap minus the adjusted absolute gap, paired on shared bootstrap draws; a negative reduction means that the gap widened. The fixed 2024–2025 split is in the repository.",
+  "widths": [
+   19,
+   12,
+   15,
+   35,
+   36
+  ]
+ },
+ "budget": {
+  "file": "table_7_capacity_sensitivity.csv",
+  "caption": "Table 3. Current cases identified at fixed contact capacity in unseen clusters, 2022–2025.",
+  "note": "AGD: age-grade distortion rule. Differences are XGBoost minus AGD. Additional cases are the extra current cases found per 100 contacts. The rural and urban columns split them by area and also use all 100 contacts as the denominator, so they add up to the total.",
+  "widths": [
+   14,
+   13,
+   13,
+   31,
+   24,
+   11,
+   11
+  ]
+ }
+}

@@ -1,96 +1,108 @@
-# School non-enrollment in Peru before and after COVID-19
+# Cluster-disjoint temporal validation of school non-enrollment models in Peru
 
-Code, result files and manuscript source for the paper *Predicting School Non-Enrollment in Peru Before and
-After COVID-19: Temporal Robustness and Subgroup Calibration of Explainable Machine Learning*
-(Edgar Jeferson Cusihuaman Garate, Universidad Nacional del Altiplano, Puno).
+Code, aggregate results and manuscript source for the paper
 
-The study uses nine annual rounds (2017-2025) of the Peruvian National Household Survey (ENAHO) to ask three
-questions about models of adolescent school non-enrollment: whether a model trained before the pandemic keeps
-its discrimination and calibration afterwards, whether its errors fall unevenly across groups, and what the
-survey outcome actually measures.
+> **Cluster-Disjoint Temporal Validation Reveals a Rural–Urban Calibration Gap in School Non-Enrollment
+> Prediction in Peru.** Jorge Luis Flores Turpo ([ORCID 0009-0003-6228-4168](https://orcid.org/0009-0003-6228-4168)),
+> Milton Flores Flores, Renato Quispe Vargas ([ORCID 0009-0005-2367-7852](https://orcid.org/0009-0005-2367-7852)),
+> Nelson Catunta Huisa, Kemelly Shanell Ilaquita Pariapaza and Eva Ruth Mamani Josec. Universidad Nacional del
+> Altiplano, Puno, Peru. Prepared for ICICCDS 2027, Track 3 (Data Science & Big Data Analytics).
 
-## Main results
+Models of adolescent school non-enrollment trained on Peru's National Household Survey (ENAHO) 2017–2019 are
+frozen and evaluated in every year from 2020 to 2025, both on all records and on records from sampling clusters
+never seen in training. Intervals use 1,000 shared Rao–Wu cluster bootstrap replicates within strata for paired comparisons.
 
-All figures are survey-weighted, with 95% intervals from a stratified cluster bootstrap (1,000 replicates).
-Every number below is in `results/` and in `results/tables/manuscript_numbers.csv`.
+## Results at a glance
 
-* 84,502 adolescents aged 12-17 without completed secondary school, interviewed April-December; 3,607 not
-  enrolled. January and February interviews are excluded because the school year starts in March.
-* XGBoost tuned by nested cross-validation on 2017-2019: ROC-AUC 0.930 in the training period, 0.837 in 2020
-  and 0.888 in 2025 without refitting. A model cross-validated inside 2020 reaches 0.844, so the 2020 drop
-  reflects a harder year rather than a stale model.
-* Calibration failed during 2020-2021 (risk under-predicted, calibration-in-the-large 0.41 and 0.43) and
-  recovered without updating from 2022. Re-estimating the intercept on the previous year over-corrected 2022.
-* After the pandemic, overall calibration hides under-prediction for rural and Indigenous-language
-  adolescents and over-prediction for urban ones (rural-urban gap +0.49 [0.32, 0.68]).
-* About two in three non-enrolled adolescents were already out of school the year before. The model reaches
-  ROC-AUC 0.964 for that persistent group, 0.790 for incident non-enrollment and 0.815 for non-enrollment one
-  year ahead in the survey panel. It is a tool for describing the out-of-school population, not an early
-  warning system.
+**[RESULTS.md](RESULTS.md)** contains the seven tables and two figures, with supplementary results for the
+eight-page manuscript.
+
+![Figure 1](results/iciccds2027/figures/figure_1_temporal.png)
+![Figure 2](results/iciccds2027/figures/figure_2_area_calibration.png)
+
+1. Excluding training clusters retained 48.3% of the 2020 evaluation weight. The paired change in XGBoost
+   ROC-AUC was −0.019 (95% CI [−0.056, 0.018]).
+2. From 2022 to 2025, overall calibration masked rural underprediction and urban overprediction. Rolling, held-out cluster updates reduced the pooled gap, with different results across years. The fixed update sensitivity used fewer cases and had wide intervals.
+3. XGBoost reached more current cases than the age-grade distortion rule at 5%, 10% and 20% contact capacity. Its comparative advantage for next-year non-enrollment at 10% remained uncertain.
+
+## Reproduce everything in three steps
+
+```bash
+git clone https://github.com/Yorchisflrs/Repositorio_Articulo.git && cd Repositorio_Articulo
+python -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt   # Python 3.12
+bash run_all.sh
+```
+
+`run_all.sh` downloads the 45 public ENAHO files from INEI, checks each Stata file against the SHA-256 in
+`data/DATA_MANIFEST.csv`, rebuilds the sample, refits the frozen models, runs every analysis, writes the tables,
+the figures, [RESULTS.md](RESULTS.md) and the number registry of the paper, and runs the tests. It takes about
+20 minutes on a 4-core machine (the bootstrap of step 13 takes most of it).
+
+| Command | What it does | Needs microdata | Time |
+|---|---|---|---|
+| `bash run_all.sh` | full pipeline, downloading ENAHO from INEI | downloads it | ~20 min |
+| `bash run_all.sh --offline` | full pipeline from zips already in `data/zips/` (if the INEI site is slow) | yes | ~20 min |
+| `bash run_all.sh --outputs` | tables, figures, `RESULTS.md` and tests from the committed result files | no | < 1 min |
+| `python paper/build_paper.py --pdf` | the paper (Word, and PDF with LibreOffice) from the result files | no | < 1 min |
+
+To check a single number of the paper, look it up in `results/iciccds2027/manuscript_numbers.json`; the file
+`results/iciccds2027/manuscript_numbers_sources.csv` gives the result file it comes from.
+
+## What each step does
+
+| Step | Script | Output |
+|---|---|---|
+| 0 | `scripts/00_download_enaho.py` | `data/raw/<year>/*.dta`, verified against the manifest |
+| 1 | `scripts/01_prepare_data.py` | five ENAHO modules joined per year (person level, kept local) |
+| 2 | `scripts/02_harmonize_data.py` | harmonised predictors and the analytic sample: 84,502 person-years, 3,607 cases |
+| 12 | `scripts/12_disjoint_temporal.py` | frozen models; coverage and metrics in all vs unseen clusters, 2020–2025 |
+| 13 | `scripts/13_area_calibration_unseen.py` | rural–urban calibration, intercept update, outcome types, panel, fixed capacity |
+| 15 | `scripts/15_calibrator_overlap.py` | sensitivity excluding clusters from both model training and recalibration |
+| 16 | `scripts/16_rolling_and_capacity.py` | rolling cluster-held-out recalibration and capacity sensitivity |
+| 14 | `scripts/14_iciccds_outputs.py` | tables, figures, `RESULTS.md`, `manuscript_numbers.json` |
+
+The analysis rules (minimum of 20 cases per evaluated cell, 50 for stable slopes, rural definition, pooled years,
+contact capacities, update and evaluation years) are fixed in `configs/config.json` under `revision` and are
+documented in [docs/methodology.md](docs/methodology.md).
 
 ## Repository layout
 
 ```
-configs/config.json         years, seed, grids, bootstrap replicates
-src/                        package: data access, features, models, validation, calibration, SHAP, metrics
-scripts/01-10_*.py          the pipeline, run in order (see docs/reproducibility.md)
-tests/                      unit tests, regression tests on the data and manuscript consistency checks
-notebooks/                  results_overview.ipynb: reads result files only
-data/                       README_DATA.md and DATA_MANIFEST.csv (no microdata in the repository)
-results/metrics/            every metric with its interval, one CSV or JSON per experiment
-results/tables/             data validation tables, paper tables as CSV, manuscript number registry
-results/figures/            paper figures (PDF and 600 dpi PNG)
-paper/                      manuscript.tex, references.bib, generated tables and numbers, tools
-docs/                       methodology, data dictionary, harmonization, reproducibility
-legacy/                     the original scripts, tables and manuscript, unchanged
+run_all.sh                  one command for the whole study
+configs/config.json         years, seed, grids, bootstrap replicates and the pre-specified analysis rules
+src/                        package: data access, features, models, validation, calibration, metrics
+scripts/00-02, 12-16        the pipeline of the paper (above)
+scripts/03-10               the earlier analysis of the same data (archived, see below)
+results/iciccds2027/        every aggregate result of the paper, its tables/ and figures/
+paper/                      manuscript.md, references.json, authors.json, build_paper.py, Springer template
+paper/build/                the compiled paper (.docx and .pdf)
+tests/                      unit tests and checks that the paper and RESULTS.md match the result files
+data/                       README_DATA.md and DATA_MANIFEST.csv only: no microdata in the repository
+docs/                       methodology, data dictionary, harmonisation, reproducibility
+legacy/                     the original project scripts and tables, unchanged
 ```
-
-## Experiments
-
-| ID | Question | Script | Main output |
-|---|---|---|---|
-| E1 | In-period performance (nested grouped CV) | `04`, `05` | `E1_E2_performance.csv` |
-| E2 | Frozen model applied to 2020-2025; same-year reference; shift diagnostics | `05` | `E1_E2_performance.csv`, `E2_*.csv`, `shift_diagnostics.csv` |
-| E3 | Recalibration and retraining on 2025; rolling origin | `06` | `E3_*.csv` |
-| E4 | Subgroup reliability in three periods; group-specific intercepts | `07` | `E4_*.csv` |
-| E5 | SHAP by family, stability over refits, permutation importance | `08` | `E5_*.csv` |
-| E6 | Ablation; persistent vs incident outcome; prospective panel outcome | `09`, `09b` | `E6_*.csv`, `leakage_*.csv`, `panel_*.csv` |
-
-## Quick start
-
-```bash
-pip install -r requirements.txt
-# put the ENAHO files in data/raw/<year>/ (data/README_DATA.md), then
-for s in 01_prepare_data 02_harmonize_data 03_validate_data 04_train_models 05_temporal_validation \
-         06_calibration 07_subgroup_analysis 08_shap_analysis 09_ablation 09b_panel_prospective 10_generate_outputs; do
-  python scripts/$s.py
-done
-python -m pytest -q tests
-cd paper && pdflatex manuscript && bibtex manuscript && pdflatex manuscript && pdflatex manuscript
-```
-
-Without the microdata, `python scripts/10_generate_outputs.py` and the tests that read result files still run,
-because the result files are part of the repository.
 
 ## Traceability
 
-The manuscript contains no hand-typed statistics. `scripts/10_generate_outputs.py` writes every number to
-`paper/generated/numbers.tex`, and the manuscript prints them with `\V{key}`. The file
-`results/tables/manuscript_numbers.csv` lists each key with its value, the result file and the row it comes
-from. `tests/test_manuscript.py` fails if the text contains a decimal number typed by hand or uses an
-undefined key; `tests/test_claims.py` checks the qualitative statements of the paper against the result files.
+The paper contains no hand-typed statistics. `paper/manuscript.md` prints every number through a `{{key}}`
+placeholder that `paper/build_paper.py` fills from `results/iciccds2027/manuscript_numbers.json`; the build stops
+if a key is missing, if a citation has no reference or if a reference is never cited. `tests/` checks that the
+committed tables, figures, number registry and RESULTS.md agree with the result files.
 
-## Data
+## Earlier analysis (archived)
 
-ENAHO microdata are public and free at <https://proyectos.inei.gob.pe/microdatos/>. They are not included
-here. `data/DATA_MANIFEST.csv` lists the 45 files used, with their official URL and SHA-256 checksums.
+Scripts `03`–`10` and the files in `results/metrics/`, `results/tables/` and `results/figures/` belong to an
+earlier version of this study (nested grouped cross-validation, recalibration, subgroup audit, SHAP, ablation).
+The hyperparameters selected there are the ones refitted in step 12. They are kept for transparency and can be
+rerun with `requirements-archived-pipeline.txt`; the paper does not depend on them.
 
-## Status
+## Data and ethics
 
-The manuscript is complete except for the author's contact e-mail, which is marked `EMAIL-PENDIENTE`. The
-license has not been chosen yet (`LICENSE_PENDING.md`). See `CHANGELOG.md` for the differences from the
-original project kept in `legacy/`.
+ENAHO microdata are public and free at <https://proyectos.inei.gob.pe/microdatos/> (modules 100, 200, 300,
+612 and Sumaria, 2017–2025). They are released by INEI without names or direct identifiers and are not
+redistributed here; `.gitignore` keeps raw files and every person-level derivative out of version control.
+Only aggregate results are published. See [data/README_DATA.md](data/README_DATA.md).
 
-## Citation
+## Citation and license
 
-See `CITATION.cff`.
+Cite the paper as in [CITATION.cff](CITATION.cff). The license is pending ([LICENSE_PENDING.md](LICENSE_PENDING.md)).

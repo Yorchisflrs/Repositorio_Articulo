@@ -1,19 +1,57 @@
 cff-version: 1.2.0
-message: "If you use this code, please cite the paper below."
-title: "Code and results for: Predicting School Non-Enrollment in Peru Before and After COVID-19"
+message: "If you use this code or its results, please cite the paper below."
+title: "Code and aggregate results: Cluster-disjoint temporal validation of school non-enrollment models in Peru"
 type: software
 authors:
-  - family-names: "Cusihuaman Garate"
-    given-names: "Edgar Jeferson"
-    affiliation: "Facultad de Ingeniería Estadística e Informática, Universidad Nacional del Altiplano, Puno, Peru"
-version: "2.0.0"
-date-released: "2026-11-16"
+  - family-names: "Flores Turpo"
+    given-names: "Jorge Luis"
+    affiliation: "Universidad Nacional del Altiplano, Puno, Peru"
+    orcid: "https://orcid.org/0009-0003-6228-4168"
+  - family-names: "Flores Flores"
+    given-names: "Milton"
+    affiliation: "Universidad Nacional del Altiplano, Puno, Peru"
+  - family-names: "Quispe Vargas"
+    given-names: "Renato"
+    affiliation: "Universidad Nacional del Altiplano, Puno, Peru"
+    orcid: "https://orcid.org/0009-0005-2367-7852"
+  - family-names: "Catunta Huisa"
+    given-names: "Nelson"
+    affiliation: "Universidad Nacional del Altiplano, Puno, Peru"
+  - family-names: "Ilaquita Pariapaza"
+    given-names: "Kemelly Shanell"
+    affiliation: "Universidad Nacional del Altiplano, Puno, Peru"
+  - family-names: "Mamani Josec"
+    given-names: "Eva Ruth"
+    affiliation: "Universidad Nacional del Altiplano, Puno, Peru"
+version: "3.0.0"
+date-released: "2026-12-11"
 repository-code: "https://github.com/Yorchisflrs/Repositorio_Articulo"
+keywords:
+  - school non-enrollment
+  - temporal validation
+  - survey clusters
+  - calibration
+  - educational data mining
+  - Peru
+  - ENAHO
 preferred-citation:
-  type: unpublished
-  title: "Predicting School Non-Enrollment in Peru Before and After COVID-19: Temporal Robustness and Subgroup Calibration of Explainable Machine Learning"
+  type: conference-paper
+  title: "Cluster-Disjoint Temporal Validation Reveals a Rural–Urban Calibration Gap in School Non-Enrollment Prediction in Peru"
   authors:
-    - family-names: "Cusihuaman Garate"
-      given-names: "Edgar Jeferson"
-  year: 2026
-  notes: "Manuscript prepared for an IEEE conference; not yet published."
+    - family-names: "Flores Turpo"
+      given-names: "Jorge Luis"
+      orcid: "https://orcid.org/0009-0003-6228-4168"
+    - family-names: "Flores Flores"
+      given-names: "Milton"
+    - family-names: "Quispe Vargas"
+      given-names: "Renato"
+      orcid: "https://orcid.org/0009-0005-2367-7852"
+    - family-names: "Catunta Huisa"
+      given-names: "Nelson"
+    - family-names: "Ilaquita Pariapaza"
+      given-names: "Kemelly Shanell"
+    - family-names: "Mamani Josec"
+      given-names: "Eva Ruth"
+  collection-title: "International Conference on Intelligent Computing, Communication and Data Science (ICICCDS 2027)"
+  year: 2027
+  notes: "Manuscript prepared for ICICCDS 2027, Track 3 (Data Science & Big Data Analytics)."
